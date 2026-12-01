@@ -1,0 +1,17 @@
+# Data (downloaded by the notebooks from UCI; never committed)
+data/
+*.csv
+*.mat
+
+# Python
+__pycache__/
+*.pyc
+.venvs/
+venv/
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
