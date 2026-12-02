@@ -1,0 +1,11 @@
+model,split,val_rmse_kwh_local,val_mae_kwh_local,val_r2_local,val_rmse_kwh_kaggle_cpu,val_mae_kwh_kaggle_cpu,val_r2_kaggle_cpu,n_val
+HistGB lr.08 n300,val,10.68,5.23,0.8976,10.66,5.25,0.8981,2976
+HistGB lr.05 n500,val,10.67,5.24,0.8979,10.68,5.24,0.8976,2976
+HistGB lr.05 n500 leaves31,val,10.67,5.24,0.8979,10.68,5.24,0.8976,2976
+HistGB lr.10 n300 l2=1,val,10.66,5.23,0.8981,10.70,5.24,0.8972,2976
+LightGBM leaves63 lr.05 n500,val,10.63,5.22,0.8985,10.63,5.22,0.8985,2976
+LightGBM leaves31 lr.03 n800,val,10.57,5.18,0.8997,10.57,5.18,0.8997,2976
+LightGBM leaves127 lr.05 n500,val,10.83,5.34,0.8948,10.83,5.34,0.8948,2976
+XGBoost depth6 lr.05 n500,val,10.55,5.16,0.9002,10.55,5.16,0.9002,2976
+XGBoost depth8 lr.05 n500,val,10.67,5.24,0.8978,10.67,5.24,0.8978,2976
+RandomForest 300,val,10.77,5.25,0.8959,10.77,5.25,0.8959,2976

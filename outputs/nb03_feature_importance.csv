@@ -1,0 +1,17 @@
+feature,importance_gain,model,split
+is_weekend,0.000,XGBoost depth6 lr.05 n500,val
+co2_lag96,0.002,XGBoost depth6 lr.05 n500,val
+hour,0.002,XGBoost depth6 lr.05 n500,val
+usage_roll96_mean,0.002,XGBoost depth6 lr.05 n500,val
+usage_lag4,0.003,XGBoost depth6 lr.05 n500,val
+usage_roll96_std,0.003,XGBoost depth6 lr.05 n500,val
+usage_lag96,0.003,XGBoost depth6 lr.05 n500,val
+dow,0.003,XGBoost depth6 lr.05 n500,val
+month,0.004,XGBoost depth6 lr.05 n500,val
+hour_sin,0.004,XGBoost depth6 lr.05 n500,val
+usage_roll4_mean,0.005,XGBoost depth6 lr.05 n500,val
+usage_lag672,0.006,XGBoost depth6 lr.05 n500,val
+NSM,0.008,XGBoost depth6 lr.05 n500,val
+hour_cos,0.019,XGBoost depth6 lr.05 n500,val
+usage_lag1,0.149,XGBoost depth6 lr.05 n500,val
+co2_lag1,0.789,XGBoost depth6 lr.05 n500,val

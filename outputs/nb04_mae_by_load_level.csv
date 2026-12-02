@@ -1,0 +1,5 @@
+load_band_kwh,test_mae_kwh,n_intervals
+idle <10,1.05,3714
+low 10-40,8.36,379
+mid 40-80,7.83,1392
+high >80,18.63,371

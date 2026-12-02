@@ -22,21 +22,26 @@ power are excluded from the forecast model (see below).
 
 | Model | Test RMSE | Test MAE | Test R² | Bias |
 |---|---:|---:|---:|---:|
-| **XGBoost (final, depth 6, lr 0.05, 500 trees)** | **8.52 kWh** | **4.25 kWh** | **0.9251** | +0.12 |
-| HistGB baseline (Notebook 02) | 8.36 kWh | 4.09 kWh | 0.9278 | −0.26 |
+| **HistGB baseline (recommended final model, Notebook 02)** | **8.36 kWh** | **4.09 kWh** | **0.9278** | −0.26 |
+| XGBoost (tuned model, depth 6, lr 0.05, 500 trees) | 8.52 kWh | 4.25 kWh | 0.9251 | +0.12 |
 | Hour-of-week mean (naive) | 20.14 kWh | 12.30 kWh | 0.5816 | +2.78 |
 | Persistence, 24 h ago (naive) | 26.66 kWh | 14.36 kWh | 0.2667 | +0.62 |
 
 RMSE in kWh per 15-minute interval; test mean usage is 24.9 kWh (n = 5,856).
-The final model was selected on October validation (XGBoost RMSE 10.55, R²
+The tuned XGBoost was selected on October validation (RMSE 10.55, R²
 0.9002, ahead of LightGBM 10.57 and HistGB 10.68) and refit on Jan–Oct before
-the single test evaluation. The HistGB baseline, trained on Jan–Sep only,
-scores a marginally better 8.36 on the same test months — the two are within
-noise of each other, and November–December are easier months than October
-(val RMSE ≈ 10.6 vs test ≈ 8.5), so the honest reading is that all three
-boosters are equivalent here and the signal lives in the lags and the daily
-rhythm, not in the choice of booster. Full per-model tables are in Notebook
-03; residual analysis is in Notebook 04.
+the single test evaluation — but it does **not** beat the HistGB baseline on
+the test set: HistGB scores 8.36 locally and 8.43 on Kaggle CPU, against
+XGBoost's 8.52 in both environments. The validation edge did not carry over
+to November–December (which are easier months than October: val RMSE ≈ 10.6
+vs test ≈ 8.5), so the honest reading is that all three boosters are
+equivalent here and the signal lives in the lags and the daily rhythm, not
+in the choice of booster — and HistGB, not the tuned XGBoost, is the
+recommended final model. (Caveat: HistGB was trained Jan–Sep only while
+XGBoost was refit Jan–Oct, yet HistGB still wins on test.) Full per-model
+tables are in `outputs/nb02_baseline_results.csv`,
+`outputs/nb03_tuning_results.csv` and `outputs/nb04_honest_evaluation.csv`;
+residual analysis is in Notebook 04 and `figures/`.
 
 Three findings matter more than the raw numbers:
 
@@ -107,8 +112,21 @@ enabled, data downloaded from UCI inside the notebook, 0 GPU seconds used):
 - [03 — Tuned Model](https://www.kaggle.com/code/ahmadishamul/steel-energy-03-tuned-model) — COMPLETE
 - [04 — Honest Evaluation](https://www.kaggle.com/code/ahmadishamul/steel-energy-04-honest-evaluation) — COMPLETE
 
-The Kaggle runs reproduce the local numbers exactly (headline test RMSE 8.52,
-MAE 4.25, R² 0.9251; validation winner XGBoost RMSE 10.55, R² 0.9002).
+The Kaggle runs reproduce the local headline and tuning numbers exactly
+(test RMSE 8.52, MAE 4.25, R² 0.9251; validation winner XGBoost RMSE 10.55,
+R² 0.9002) — with one exception: Notebook 02's HistGB baseline scores test
+RMSE 8.43 on Kaggle vs 8.36 locally (val 10.66 vs 10.68), a small
+cross-environment difference. Full evidence — kernel IDs, run times, session
+logs and the local-vs-Kaggle table — is in
+[`outputs/kaggle_verification.md`](outputs/kaggle_verification.md), re-checked
+live 2026-12-02 (all four session logs complete, 0 errors).
+
+Result tables exported from the executed notebooks live in `outputs/`
+(`nb02_baseline_results.csv`, `nb03_tuning_results.csv`,
+`nb03_feature_importance.csv`, `nb04_honest_evaluation.csv`,
+`nb04_rmse_by_hour.csv`, `nb04_mae_by_load_level.csv`,
+`nb04_bias_by_month.csv`, `nb04_worst_days.csv`); key figures are in
+`figures/*.svg`.
 
 ## License
 
