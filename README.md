@@ -1,3 +1,5 @@
+Moved to https://github.com/ahmadishamulayadyakmal/industrial-ml-benchmarks/tree/main/steel-energy
+
 # Steel Industry Energy — Predicting a Steel Plant's Electricity Use
 
 How much electricity will a steel plant use in the next 15 minutes — and can
